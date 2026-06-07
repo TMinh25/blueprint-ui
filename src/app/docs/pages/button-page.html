@@ -1,0 +1,155 @@
+<article class="page bp-prose">
+  <header class="page__head">
+    <bp-badge color="secondary" variant="subtle" pill>Components · Forms</bp-badge>
+    <h1>Button</h1>
+    <p>
+      Buttons trigger actions. Blueprint UI renders a native
+      <code>&lt;button&gt;</code> so keyboard activation, focus and form
+      submission work out of the box.
+    </p>
+  </header>
+
+  <!-- Overview / examples -->
+  <h2>Variants</h2>
+  <bp-card variant="outline">
+    <div class="demo">
+      <bp-button variant="solid">Solid</bp-button>
+      <bp-button variant="outline">Outline</bp-button>
+      <bp-button variant="ghost">Ghost</bp-button>
+      <bp-button variant="link">Link</bp-button>
+    </div>
+  </bp-card>
+
+  <h2>Colors</h2>
+  <bp-card variant="outline">
+    <div class="demo">
+      <bp-button color="primary">Primary</bp-button>
+      <bp-button color="secondary">Secondary</bp-button>
+      <bp-button color="success">Success</bp-button>
+      <bp-button color="warning">Warning</bp-button>
+      <bp-button color="danger">Danger</bp-button>
+    </div>
+  </bp-card>
+
+  <h2>Sizes</h2>
+  <bp-card variant="outline">
+    <div class="demo demo--center">
+      <bp-button size="sm">Small</bp-button>
+      <bp-button size="md">Medium</bp-button>
+      <bp-button size="lg">Large</bp-button>
+    </div>
+  </bp-card>
+
+  <h2>States</h2>
+  <bp-card variant="outline">
+    <div class="demo">
+      <bp-button [loading]="true">Loading</bp-button>
+      <bp-button [disabled]="true">Disabled</bp-button>
+      <bp-button [rounded]="true">Rounded</bp-button>
+      <bp-button [elevated]="true">Elevated</bp-button>
+    </div>
+  </bp-card>
+
+  <!-- Playground -->
+  <h2>Playground</h2>
+  <bp-card variant="elevated">
+    <div class="pg">
+      <div class="pg__preview">
+        <bp-button
+          [variant]="variant()"
+          [color]="color()"
+          [size]="size()"
+          [loading]="loading()"
+          [disabled]="disabled()"
+          [rounded]="rounded()"
+        >
+          Button
+        </bp-button>
+      </div>
+
+      <div class="pg__controls">
+        <label>
+          Variant
+          <select [value]="variant()" (change)="setVariant($any($event.target).value)">
+            @for (v of variants; track v) { <option [value]="v">{{ v }}</option> }
+          </select>
+        </label>
+        <label>
+          Color
+          <select [value]="color()" (change)="setColor($any($event.target).value)">
+            @for (c of colors; track c) { <option [value]="c">{{ c }}</option> }
+          </select>
+        </label>
+        <label>
+          Size
+          <select [value]="size()" (change)="setSize($any($event.target).value)">
+            @for (s of sizes; track s) { <option [value]="s">{{ s }}</option> }
+          </select>
+        </label>
+        <label class="pg__check">
+          <input type="checkbox" [checked]="loading()" (change)="loading.set($any($event.target).checked)" />
+          Loading
+        </label>
+        <label class="pg__check">
+          <input type="checkbox" [checked]="disabled()" (change)="disabled.set($any($event.target).checked)" />
+          Disabled
+        </label>
+        <label class="pg__check">
+          <input type="checkbox" [checked]="rounded()" (change)="rounded.set($any($event.target).checked)" />
+          Rounded
+        </label>
+      </div>
+    </div>
+    <div bpCardFooter>
+      <pre class="code"><code>{{ generatedCode() }}</code></pre>
+    </div>
+  </bp-card>
+
+  <!-- API -->
+  <h2>API Reference</h2>
+  <h3>Inputs</h3>
+  <div class="table-wrap">
+    <table class="api">
+      <thead>
+        <tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr>
+      </thead>
+      <tbody>
+        @for (row of inputs; track row.name) {
+          <tr>
+            <td><code>{{ row.name }}</code></td>
+            <td><code class="api__type">{{ row.type }}</code></td>
+            <td><code>{{ row.default }}</code></td>
+            <td>{{ row.description }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Outputs</h3>
+  <div class="table-wrap">
+    <table class="api">
+      <thead>
+        <tr><th>Name</th><th>Type</th><th>Description</th></tr>
+      </thead>
+      <tbody>
+        @for (row of outputs; track row.name) {
+          <tr>
+            <td><code>{{ row.name }}</code></td>
+            <td><code class="api__type">{{ row.type }}</code></td>
+            <td>{{ row.description }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <!-- A11y -->
+  <h2>Accessibility</h2>
+  <ul class="a11y">
+    <li>Renders a native <code>&lt;button&gt;</code> — activatable with <kbd>Enter</kbd> and <kbd>Space</kbd>.</li>
+    <li>When <code>loading</code>, the host sets <code>aria-busy="true"</code> and blocks clicks.</li>
+    <li><code>disabled</code> maps to the native attribute, removing it from the tab order.</li>
+    <li>Focus is shown with a visible <code>:focus-visible</code> ring meeting WCAG 2.4.7.</li>
+  </ul>
+</article>

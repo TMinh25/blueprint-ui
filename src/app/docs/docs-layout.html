@@ -1,0 +1,39 @@
+<div class="docs">
+  <aside class="docs__sidebar" aria-label="Documentation navigation">
+    <nav>
+      @for (group of nav; track group.title) {
+        <div class="docs__group">
+          <p class="docs__group-title">{{ group.title }}</p>
+          <ul>
+            @for (link of group.links; track link.label) {
+              <li>
+                @if (link.path) {
+                  <a [routerLink]="link.path" routerLinkActive="is-active">{{ link.label }}</a>
+                } @else {
+                  <span class="docs__soon">{{ link.label }}<em>soon</em></span>
+                }
+              </li>
+            }
+          </ul>
+        </div>
+      }
+    </nav>
+  </aside>
+
+  <div class="docs__content" #content>
+    <router-outlet />
+  </div>
+
+  <aside class="docs__toc" aria-label="On this page">
+    @if (toc().length > 1) {
+      <p class="docs__toc-title">On this page</p>
+      <ul>
+        @for (item of toc(); track item.id) {
+          <li [class.docs__toc-sub]="item.level === 3">
+            <a (click)="scrollTo(item.id)" tabindex="0" (keydown.enter)="scrollTo(item.id)">{{ item.text }}</a>
+          </li>
+        }
+      </ul>
+    }
+  </aside>
+</div>

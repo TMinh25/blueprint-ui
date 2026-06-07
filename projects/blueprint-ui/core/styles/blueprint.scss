@@ -1,0 +1,47 @@
+// Blueprint UI — global stylesheet entrypoint.
+// Consumers add this once: `@use '@blueprint-ui/core/styles/blueprint';`
+@use './tokens';
+@use './input';
+@use './select';
+@use './table';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--bp-font-sans);
+  font-size: var(--bp-fs-body);
+  line-height: var(--bp-lh-normal);
+  color: var(--bp-text);
+  background: var(--bp-background);
+  -webkit-font-smoothing: antialiased;
+  transition: background var(--bp-transition), color var(--bp-transition);
+}
+
+// Visible focus for keyboard users only (WCAG 2.4.7).
+:where(a, button, input, textarea, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--bp-primary);
+  outline-offset: 2px;
+  border-radius: var(--bp-radius-sm);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  margin: 0 0 var(--bp-space-3);
+  font-weight: var(--bp-fw-bold);
+  line-height: var(--bp-lh-tight);
+  color: var(--bp-text);
+}
+
+code, pre {
+  font-family: var(--bp-font-mono);
+  font-size: var(--bp-fs-code);
+}

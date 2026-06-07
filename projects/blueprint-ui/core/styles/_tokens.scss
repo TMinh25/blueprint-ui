@@ -1,0 +1,144 @@
+// Blueprint UI — Design Tokens (CSS custom properties)
+// Single runtime source of truth. Switch themes by setting `data-bp-theme`
+// on <html>. All components read these vars; never hardcode values.
+
+:root,
+[data-bp-theme='light'] {
+  // Brand
+  --bp-primary: #2563eb;
+  --bp-primary-hover: #1d4ed8;
+  --bp-primary-active: #1e40af;
+  --bp-primary-soft: #eff6ff;
+  --bp-secondary: #64748b;
+  --bp-secondary-hover: #475569;
+  --bp-secondary-soft: #f1f5f9;
+  --bp-success: #10b981;
+  --bp-success-soft: #ecfdf5;
+  --bp-warning: #f59e0b;
+  --bp-warning-soft: #fffbeb;
+  --bp-danger: #ef4444;
+  --bp-danger-hover: #dc2626;
+  --bp-danger-soft: #fef2f2;
+
+  // Surfaces & text
+  --bp-background: #ffffff;
+  --bp-surface: #f8fafc;
+  --bp-surface-raised: #ffffff;
+  --bp-border: #e2e8f0;
+  --bp-border-strong: #cbd5e1;
+  --bp-text: #0f172a;
+  --bp-text-muted: #64748b;
+  --bp-text-inverse: #ffffff;
+  --bp-focus-ring: rgba(37, 99, 235, 0.45);
+
+  // Typography
+  --bp-font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --bp-font-mono: 'JetBrains Mono', 'SF Mono', 'Fira Code', ui-monospace, monospace;
+  --bp-fs-display: 3.5rem;
+  --bp-fs-h1: 2.5rem;
+  --bp-fs-h2: 2rem;
+  --bp-fs-h3: 1.5rem;
+  --bp-fs-h4: 1.25rem;
+  --bp-fs-h5: 1.125rem;
+  --bp-fs-h6: 1rem;
+  --bp-fs-body-lg: 1.125rem;
+  --bp-fs-body: 1rem;
+  --bp-fs-caption: 0.875rem;
+  --bp-fs-label: 0.8125rem;
+  --bp-fs-code: 0.875rem;
+  --bp-fw-regular: 400;
+  --bp-fw-medium: 500;
+  --bp-fw-semibold: 600;
+  --bp-fw-bold: 700;
+  --bp-lh-tight: 1.2;
+  --bp-lh-normal: 1.5;
+
+  // Spacing (4 → 96)
+  --bp-space-1: 4px;
+  --bp-space-2: 8px;
+  --bp-space-3: 16px;
+  --bp-space-4: 24px;
+  --bp-space-5: 32px;
+  --bp-space-6: 48px;
+  --bp-space-7: 64px;
+  --bp-space-8: 80px;
+  --bp-space-9: 96px;
+
+  // Radius
+  --bp-radius-xs: 2px;
+  --bp-radius-sm: 4px;
+  --bp-radius-md: 8px;
+  --bp-radius-lg: 12px;
+  --bp-radius-xl: 16px;
+  --bp-radius-full: 9999px;
+
+  // Elevation
+  --bp-shadow-sm: 0 1px 2px 0 rgba(15, 23, 42, 0.06);
+  --bp-shadow-md: 0 4px 12px -2px rgba(15, 23, 42, 0.1);
+  --bp-shadow-lg: 0 12px 32px -8px rgba(15, 23, 42, 0.16);
+
+  // Motion
+  --bp-transition-fast: 120ms cubic-bezier(0.4, 0, 0.2, 1);
+  --bp-transition: 180ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-bp-theme='dark'] {
+  --bp-primary: #3b82f6;
+  --bp-primary-hover: #60a5fa;
+  --bp-primary-active: #93c5fd;
+  --bp-primary-soft: #172554;
+  --bp-secondary: #94a3b8;
+  --bp-secondary-hover: #cbd5e1;
+  --bp-secondary-soft: #1e293b;
+  --bp-success: #34d399;
+  --bp-success-soft: #064e3b;
+  --bp-warning: #fbbf24;
+  --bp-warning-soft: #451a03;
+  --bp-danger: #f87171;
+  --bp-danger-hover: #fca5a5;
+  --bp-danger-soft: #450a0a;
+
+  --bp-background: #0b1120;
+  --bp-surface: #0f172a;
+  --bp-surface-raised: #1e293b;
+  --bp-border: #1e293b;
+  --bp-border-strong: #334155;
+  --bp-text: #f1f5f9;
+  --bp-text-muted: #94a3b8;
+  --bp-text-inverse: #0b1120;
+  --bp-focus-ring: rgba(96, 165, 250, 0.5);
+
+  --bp-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.4);
+  --bp-shadow-md: 0 4px 12px -2px rgba(0, 0, 0, 0.5);
+  --bp-shadow-lg: 0 12px 32px -8px rgba(0, 0, 0, 0.6);
+}
+
+// High contrast — meets WCAG AAA contrast, removes soft surfaces.
+[data-bp-theme='hc'] {
+  --bp-primary: #0033cc;
+  --bp-primary-hover: #002299;
+  --bp-primary-active: #001a80;
+  --bp-primary-soft: #ffffff;
+  --bp-secondary: #1a1a1a;
+  --bp-success: #006600;
+  --bp-warning: #8a5300;
+  --bp-danger: #cc0000;
+  --bp-danger-hover: #990000;
+
+  --bp-background: #ffffff;
+  --bp-surface: #ffffff;
+  --bp-surface-raised: #ffffff;
+  --bp-border: #000000;
+  --bp-border-strong: #000000;
+  --bp-text: #000000;
+  --bp-text-muted: #1a1a1a;
+  --bp-text-inverse: #ffffff;
+  --bp-focus-ring: #000000;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --bp-transition-fast: 0ms;
+    --bp-transition: 0ms;
+  }
+}

@@ -1,0 +1,95 @@
+<!-- Hero -->
+<section class="hero">
+  <div class="bp-container hero__inner">
+    <bp-badge color="primary" variant="subtle" pill>v0.1 · Angular 20+</bp-badge>
+    <h1 class="hero__title">Build Angular applications<br /><span>with confidence.</span></h1>
+    <p class="hero__subtitle">
+      Blueprint UI is a modern, Angular-first design system — accessible, themeable and
+      production-ready components for enterprise teams.
+    </p>
+
+    <div class="hero__install">
+      <code>{{ installCmd }}</code>
+      <button type="button" class="hero__copy" (click)="copy()" aria-label="Copy install command">
+        {{ copied() ? 'Copied!' : 'Copy' }}
+      </button>
+    </div>
+
+    <div class="hero__cta">
+      <bp-button size="lg" routerLink="/docs">Get started</bp-button>
+      <bp-button size="lg" variant="outline" color="secondary" routerLink="/docs/components/button">
+        Browse components
+      </bp-button>
+    </div>
+  </div>
+</section>
+
+<!-- Features -->
+<section class="section bp-container">
+  <h2 class="section__title">Everything you need to ship</h2>
+  <div class="features">
+    @for (f of features; track f.title) {
+      <bp-card variant="outline" class="feature">
+        <span class="feature__icon" aria-hidden="true">{{ f.icon }}</span>
+        <h3 class="feature__title">{{ f.title }}</h3>
+        <p class="feature__desc">{{ f.desc }}</p>
+      </bp-card>
+    }
+  </div>
+</section>
+
+<!-- Component showcase -->
+<section class="section bp-container">
+  <h2 class="section__title">Polished components, ready to use</h2>
+  <div class="showcase">
+    <bp-card variant="elevated" class="showcase__panel">
+      <div bpCardHeader>Buttons</div>
+      <div class="showcase__row">
+        <bp-button>Primary</bp-button>
+        <bp-button variant="outline">Outline</bp-button>
+        <bp-button variant="ghost">Ghost</bp-button>
+        <bp-button color="success">Success</bp-button>
+        <bp-button color="danger" variant="outline">Danger</bp-button>
+        <bp-button [loading]="true">Loading</bp-button>
+      </div>
+    </bp-card>
+
+    <bp-card variant="elevated" class="showcase__panel">
+      <div bpCardHeader>Badges</div>
+      <div class="showcase__row">
+        <bp-badge color="primary">Primary</bp-badge>
+        <bp-badge color="success" variant="solid">Active</bp-badge>
+        <bp-badge color="warning">Pending</bp-badge>
+        <bp-badge color="danger" variant="outline">Error</bp-badge>
+        <bp-badge color="secondary" pill>v0.1</bp-badge>
+      </div>
+    </bp-card>
+
+    <bp-card variant="elevated" class="showcase__panel">
+      <div bpCardHeader>Inputs</div>
+      <div class="showcase__col">
+        <input bpInput placeholder="you@example.com" />
+        <input bpInput [invalid]="true" value="invalid value" aria-label="Invalid example" />
+        <textarea bpInput placeholder="Your message…"></textarea>
+      </div>
+    </bp-card>
+  </div>
+</section>
+
+<!-- Ecosystem -->
+<section class="section bp-container">
+  <h2 class="section__title">A growing ecosystem</h2>
+  <div class="ecosystem">
+    @for (e of ecosystem; track e.name) {
+      <bp-card variant="filled" class="eco">
+        <div class="eco__head">
+          <h3 class="eco__name">{{ e.name }}</h3>
+          <bp-badge [color]="e.status === 'Available' ? 'success' : 'secondary'" variant="subtle">
+            {{ e.status }}
+          </bp-badge>
+        </div>
+        <p class="eco__desc">{{ e.desc }}</p>
+      </bp-card>
+    }
+  </div>
+</section>

@@ -1,0 +1,37 @@
+:host {
+  display: inline-flex;
+}
+
+.bp-spinner {
+  display: inline-block;
+  border-radius: var(--bp-radius-full);
+  border: 2.5px solid var(--bp-border);
+  border-top-color: var(--bp-primary);
+  animation: bp-spin 0.7s linear infinite;
+}
+
+.bp-spinner--sm {
+  width: 16px;
+  height: 16px;
+  border-width: 2px;
+}
+.bp-spinner--md {
+  width: 24px;
+  height: 24px;
+}
+.bp-spinner--lg {
+  width: 40px;
+  height: 40px;
+  border-width: 3.5px;
+}
+
+@keyframes bp-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bp-spinner {
+    animation-duration: 1.6s;
+  }
+}

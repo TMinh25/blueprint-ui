@@ -1,0 +1,8 @@
+{
+  "$schema": "../../../node_modules/ng-packagr/ng-package.schema.json",
+  "dest": "../../../dist/blueprint-ui/core",
+  "assets": ["./styles"],
+  "lib": {
+    "entryFile": "src/public-api.ts"
+  }
+}

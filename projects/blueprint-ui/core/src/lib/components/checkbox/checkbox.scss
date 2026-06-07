@@ -1,0 +1,50 @@
+:host {
+  display: inline-block;
+}
+
+.bp-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--bp-space-2);
+  cursor: pointer;
+  font-size: var(--bp-fs-body);
+  color: var(--bp-text);
+  user-select: none;
+}
+.bp-checkbox--disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.bp-checkbox__input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.bp-checkbox__box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+  color: transparent;
+  background: var(--bp-background);
+  border: 1.5px solid var(--bp-border-strong);
+  border-radius: var(--bp-radius-sm);
+  transition: background var(--bp-transition-fast), border-color var(--bp-transition-fast),
+    color var(--bp-transition-fast);
+}
+
+.bp-checkbox__input:checked + .bp-checkbox__box {
+  background: var(--bp-primary);
+  border-color: var(--bp-primary);
+  color: var(--bp-text-inverse);
+}
+
+.bp-checkbox__input:focus-visible + .bp-checkbox__box {
+  outline: 2px solid var(--bp-primary);
+  outline-offset: 2px;
+}

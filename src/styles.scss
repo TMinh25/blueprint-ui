@@ -1,0 +1,136 @@
+/* Blueprint UI docs — global styles */
+/* CDK overlay positioning + backdrop (required for Tooltip/Dialog/Toast) */
+@use '@angular/cdk/overlay-prebuilt.css';
+/* Design system: tokens, resets, input styles */
+@use '../projects/blueprint-ui/core/styles/blueprint';
+
+.cdk-overlay-container .bp-dialog-backdrop {
+  background: rgba(15, 23, 42, 0.45);
+}
+
+:root {
+  --bp-container: 1120px;
+  --bp-header-h: 64px;
+  --bp-sidebar-w: 260px;
+}
+
+a {
+  color: var(--bp-primary);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+
+.bp-container {
+  width: 100%;
+  max-width: var(--bp-container);
+  margin: 0 auto;
+  padding: 0 var(--bp-space-4);
+}
+
+.bp-prose {
+  font-size: var(--bp-fs-body);
+  color: var(--bp-text);
+}
+.bp-prose p {
+  color: var(--bp-text-muted);
+  line-height: var(--bp-lh-normal);
+}
+
+/* Shared documentation page styles */
+.docs-page {
+  max-width: 820px;
+}
+.docs-page h1 {
+  font-size: var(--bp-fs-h1);
+  margin: var(--bp-space-2) 0;
+}
+.docs-page h2 {
+  font-size: var(--bp-fs-h3);
+  margin-top: var(--bp-space-6);
+}
+.docs-page > p {
+  color: var(--bp-text-muted);
+  line-height: var(--bp-lh-normal);
+}
+.docs-page .lead {
+  font-size: var(--bp-fs-body-lg);
+}
+.demo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--bp-space-3);
+  align-items: center;
+  margin-top: var(--bp-space-3);
+  padding: var(--bp-space-4);
+  background: var(--bp-surface);
+  border: 1px solid var(--bp-border);
+  border-radius: var(--bp-radius-md);
+}
+.demo--col {
+  flex-direction: column;
+  align-items: stretch;
+}
+.api-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--bp-fs-caption);
+  margin-top: var(--bp-space-3);
+  border: 1px solid var(--bp-border);
+  border-radius: var(--bp-radius-md);
+  overflow: hidden;
+}
+.api-table th,
+.api-table td {
+  text-align: left;
+  padding: var(--bp-space-2) var(--bp-space-3);
+  border-bottom: 1px solid var(--bp-border);
+  vertical-align: top;
+}
+.api-table th {
+  background: var(--bp-surface);
+  font-weight: var(--bp-fw-semibold);
+}
+.api-table tr:last-child td {
+  border-bottom: none;
+}
+.api-table .t {
+  color: var(--bp-primary);
+}
+.docs-page pre.code,
+.docs-page pre {
+  margin: var(--bp-space-3) 0 0;
+  padding: var(--bp-space-3) var(--bp-space-4);
+  background: var(--bp-surface);
+  border: 1px solid var(--bp-border);
+  border-radius: var(--bp-radius-md);
+  overflow-x: auto;
+  font-size: var(--bp-fs-code);
+  color: var(--bp-text);
+  line-height: 1.6;
+}
+.docs-page :not(pre) > code {
+  padding: 1px 6px;
+  font-size: 0.85em;
+  background: var(--bp-surface);
+  border: 1px solid var(--bp-border);
+  border-radius: var(--bp-radius-sm);
+}
+.docs-page kbd {
+  font-family: var(--bp-font-mono);
+  font-size: 0.75rem;
+  padding: 1px 6px;
+  background: var(--bp-surface);
+  border: 1px solid var(--bp-border-strong);
+  border-bottom-width: 2px;
+  border-radius: var(--bp-radius-sm);
+}
+.docs-page ul,
+.docs-page ol {
+  line-height: var(--bp-lh-normal);
+  color: var(--bp-text-muted);
+}
+.docs-page li {
+  margin-bottom: var(--bp-space-1);
+}

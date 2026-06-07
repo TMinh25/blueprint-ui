@@ -1,0 +1,18 @@
+.bp-popover {
+  max-width: 320px;
+  padding: var(--bp-space-3) var(--bp-space-4);
+  background: var(--bp-surface-raised);
+  color: var(--bp-text);
+  border: 1px solid var(--bp-border);
+  border-radius: var(--bp-radius-md);
+  box-shadow: var(--bp-shadow-lg);
+  font-size: var(--bp-fs-caption);
+  animation: bp-popover-in 0.12s ease-out;
+}
+
+@keyframes bp-popover-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}

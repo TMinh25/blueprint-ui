@@ -1,0 +1,40 @@
+// Styles for the bpTable directive (global — directives can't ship view styles).
+.bp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--bp-fs-caption);
+  color: var(--bp-text);
+
+  th,
+  td {
+    text-align: left;
+    padding: var(--bp-space-3);
+    border-bottom: 1px solid var(--bp-border);
+  }
+
+  thead th {
+    font-weight: var(--bp-fw-semibold);
+    color: var(--bp-text-muted);
+    background: var(--bp-surface);
+    border-bottom: 1px solid var(--bp-border-strong);
+  }
+
+  tbody tr:last-child td {
+    border-bottom: none;
+  }
+}
+
+.bp-table--striped tbody tr:nth-child(even) {
+  background: var(--bp-surface);
+}
+
+.bp-table--hover tbody tr:hover {
+  background: var(--bp-primary-soft);
+}
+
+.bp-table--compact {
+  th,
+  td {
+    padding: var(--bp-space-2);
+  }
+}
