@@ -1,6 +1,7 @@
 // Blueprint UI — global stylesheet entrypoint.
 // Consumers add this once: `@use '@blueprint-ui/core/styles/blueprint';`
 @use './tokens';
+@use './typography';
 @use './input';
 @use './select';
 @use './table';

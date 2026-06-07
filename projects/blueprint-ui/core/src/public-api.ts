@@ -11,6 +11,9 @@ export * from './lib/theme/theme';
 // Layout primitives
 export * from './lib/components/layout/layout';
 
+// Typography
+export * from './lib/components/typography/typography';
+
 // Forms
 export * from './lib/components/button/button';
 export * from './lib/components/input/input';

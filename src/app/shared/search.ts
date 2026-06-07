@@ -33,6 +33,7 @@ const INDEX: SearchEntry[] = [
   { title: 'Performance', group: 'Guides', path: '/docs/guides/performance', keywords: 'bundle lazy ssr tree shaking' },
   { title: 'Migration', group: 'Guides', path: '/docs/guides/migration', keywords: 'material upgrade adopt' },
   { title: 'Layout (Box, Flex, Stack, Grid)', group: 'Layout', path: '/docs/components/layout', keywords: 'container flexbox grid stack box' },
+  { title: 'Typography (Text, Heading, Link, List)', group: 'Typography', path: '/docs/components/typography', keywords: 'text heading link code kbd em mark highlight blockquote list prose font' },
   { title: 'Button', group: 'Forms', path: '/docs/components/button', keywords: 'cta action variant loading' },
   { title: 'Input', group: 'Forms', path: '/docs/components/input', keywords: 'text field form textarea' },
   { title: 'Select', group: 'Forms', path: '/docs/components/select', keywords: 'dropdown option native form' },

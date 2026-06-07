@@ -39,18 +39,18 @@ with Angular-native equivalents (skip — see parity doc).
 
 Mostly presentational. Target ~40 components; biggest parity gain per hour.
 
-**Typography (new group + docs section)**
-- [ ] Text — `bp-text` (size/weight/color/truncate tokens)
-- [ ] Heading — `bp-heading` (level + size)
-- [ ] Link — `bpLink` directive (variants: underline/plain)
-- [ ] Code — `bp-code` (inline)
-- [ ] Kbd — `bp-kbd`
-- [ ] Em — `bp-em` · Mark — `bp-mark`
-- [ ] Highlight — `bp-highlight` (highlight query in text)
-- [ ] Blockquote — `bp-blockquote`
-- [ ] List — `bp-list` / `bp-list-item` (ordered/unordered/marker)
-- [ ] Link Overlay — `bpLinkOverlay` (stretched link)
-- [ ] Prose — promote existing `.bp-prose` to `bp-prose` wrapper
+**Typography (new group + docs section)** ✅ shipped (Batch 1)
+- [x] Text — `bp-text` (size/weight/color/truncate tokens)
+- [x] Heading — `bp-heading` (level + size, `role="heading"` + `aria-level`)
+- [x] Link — `bpLink` directive (variants: underline/plain/hover)
+- [x] Code — `bp-code` (inline)
+- [x] Kbd — `bp-kbd`
+- [x] Em — `bp-em` · Mark — `bp-mark`
+- [x] Highlight — `bp-highlight` (highlight query in text)
+- [x] Blockquote — `bp-blockquote`
+- [x] List — `bp-list` / `bp-list-item` (ordered/unordered/marker)
+- [x] Link Overlay — `bpLinkOverlay` (stretched link)
+- [x] Prose — `bp-prose` wrapper (styles in `styles/_typography.scss`)
 
 **Layout**
 - [ ] Separator — `bp-separator` (horizontal/vertical, with label)

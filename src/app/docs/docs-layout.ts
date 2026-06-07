@@ -93,6 +93,10 @@ export class DocsLayout {
       links: [{ label: 'Box, Flex, Stack, Grid', path: '/docs/components/layout' }],
     },
     {
+      title: 'Typography',
+      links: [{ label: 'Text, Heading, Link, List', path: '/docs/components/typography' }],
+    },
+    {
       title: 'Forms',
       links: [
         { label: 'Button', path: '/docs/components/button' },
