@@ -1,0 +1,180 @@
+// Global styles for Blueprint UI typography primitives. The components only
+// toggle classes; all visual styling lives here so attribute directives
+// (bpLink, bpLinkOverlay) — which cannot ship view-encapsulated styles — share
+// the same source of truth as their component siblings.
+
+// ---- Text ----
+.bp-text {
+  display: block;
+  margin: 0;
+  font-family: var(--bp-font-sans);
+  line-height: var(--bp-lh-normal);
+  color: var(--bp-text);
+}
+.bp-text--xs { font-size: var(--bp-fs-label); }
+.bp-text--sm { font-size: var(--bp-fs-caption); }
+.bp-text--md { font-size: var(--bp-fs-body); }
+.bp-text--lg { font-size: var(--bp-fs-body-lg); }
+.bp-text--xl { font-size: var(--bp-fs-h4); }
+
+.bp-text--w-regular { font-weight: var(--bp-fw-regular); }
+.bp-text--w-medium { font-weight: var(--bp-fw-medium); }
+.bp-text--w-semibold { font-weight: var(--bp-fw-semibold); }
+.bp-text--w-bold { font-weight: var(--bp-fw-bold); }
+
+.bp-text--default { color: var(--bp-text); }
+.bp-text--muted { color: var(--bp-text-muted); }
+.bp-text--inverse { color: var(--bp-text-inverse); }
+.bp-text--primary { color: var(--bp-primary); }
+.bp-text--success { color: var(--bp-success); }
+.bp-text--warning { color: var(--bp-warning); }
+.bp-text--danger { color: var(--bp-danger); }
+
+.bp-text--truncate {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+// ---- Heading ----
+.bp-heading {
+  display: block;
+  margin: 0;
+  font-family: var(--bp-font-sans);
+  font-weight: var(--bp-fw-bold);
+  line-height: var(--bp-lh-tight);
+  color: var(--bp-text);
+}
+.bp-heading--display { font-size: var(--bp-fs-display); letter-spacing: -0.02em; }
+.bp-heading--h1 { font-size: var(--bp-fs-h1); letter-spacing: -0.02em; }
+.bp-heading--h2 { font-size: var(--bp-fs-h2); letter-spacing: -0.01em; }
+.bp-heading--h3 { font-size: var(--bp-fs-h3); }
+.bp-heading--h4 { font-size: var(--bp-fs-h4); }
+.bp-heading--h5 { font-size: var(--bp-fs-h5); }
+.bp-heading--h6 { font-size: var(--bp-fs-h6); }
+
+// ---- Link ----
+.bp-link {
+  color: var(--bp-primary);
+  cursor: pointer;
+  text-decoration: none;
+  border-radius: var(--bp-radius-xs);
+  transition: color var(--bp-transition-fast);
+}
+.bp-link--inherit { color: inherit; }
+.bp-link--underline { text-decoration: underline; text-underline-offset: 0.2em; }
+.bp-link--plain { text-decoration: none; }
+.bp-link--hover:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+.bp-link:hover { color: var(--bp-primary-hover); }
+.bp-link--inherit:hover { color: inherit; }
+
+// ---- Link overlay (stretched link) ----
+// The anchor expands to fill the nearest positioned ancestor; give that
+// container `position: relative`.
+.bp-link-overlay::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+// ---- Code ----
+.bp-code {
+  font-family: var(--bp-font-mono);
+  font-size: 0.875em;
+  padding: 1px 6px;
+  background: var(--bp-surface);
+  border: 1px solid var(--bp-border);
+  border-radius: var(--bp-radius-sm);
+  color: var(--bp-text);
+}
+
+// ---- Kbd ----
+.bp-kbd {
+  display: inline-block;
+  font-family: var(--bp-font-mono);
+  font-size: 0.75em;
+  line-height: 1.4;
+  padding: 1px 6px;
+  background: var(--bp-surface);
+  border: 1px solid var(--bp-border-strong);
+  border-bottom-width: 2px;
+  border-radius: var(--bp-radius-sm);
+  color: var(--bp-text);
+  white-space: nowrap;
+}
+
+// ---- Em ----
+.bp-em { font-style: italic; }
+
+// ---- Mark / Highlight ----
+.bp-mark,
+.bp-highlight__match {
+  background: var(--bp-warning-soft);
+  color: var(--bp-text);
+  padding: 0 2px;
+  border-radius: var(--bp-radius-xs);
+}
+
+// ---- Blockquote ----
+.bp-blockquote {
+  display: block;
+  margin: 0;
+  padding: var(--bp-space-2) var(--bp-space-4);
+  border-inline-start: 3px solid var(--bp-border-strong);
+  color: var(--bp-text-muted);
+  font-style: italic;
+}
+
+// ---- List ----
+.bp-list {
+  display: block;
+  margin: 0;
+  padding-inline-start: var(--bp-space-4);
+  color: var(--bp-text);
+}
+.bp-list-item {
+  display: list-item;
+  list-style-type: disc;
+  list-style-position: outside;
+  margin-bottom: var(--bp-space-1);
+}
+.bp-list--ordered .bp-list-item { list-style-type: decimal; }
+.bp-list--no-marker { padding-inline-start: 0; }
+.bp-list--no-marker .bp-list-item { list-style-type: none; }
+
+// ---- Prose ----
+.bp-prose {
+  display: block;
+  color: var(--bp-text);
+  font-size: var(--bp-fs-body);
+  line-height: var(--bp-lh-normal);
+}
+.bp-prose > :first-child { margin-top: 0; }
+.bp-prose p { margin: 0 0 var(--bp-space-3); color: var(--bp-text-muted); }
+.bp-prose h1,
+.bp-prose h2,
+.bp-prose h3,
+.bp-prose h4 {
+  margin: var(--bp-space-5) 0 var(--bp-space-3);
+  color: var(--bp-text);
+  line-height: var(--bp-lh-tight);
+}
+.bp-prose ul,
+.bp-prose ol {
+  margin: 0 0 var(--bp-space-3);
+  padding-inline-start: var(--bp-space-4);
+  color: var(--bp-text-muted);
+}
+.bp-prose li { margin-bottom: var(--bp-space-1); }
+.bp-prose a {
+  color: var(--bp-primary);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.bp-prose blockquote {
+  margin: 0 0 var(--bp-space-3);
+  padding-inline-start: var(--bp-space-4);
+  border-inline-start: 3px solid var(--bp-border-strong);
+  color: var(--bp-text-muted);
+}

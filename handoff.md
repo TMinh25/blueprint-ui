@@ -10,7 +10,25 @@ _Cập nhật: 2026-06-07_
 
 ## 1. Trạng thái hiện tại
 
-**Đang ở: cuối Phase 7 → chuẩn bị bắt đầu Phase 8.**
+**Đang ở: Phase 8 — Batch 1 (Typography) đã ship. Tiếp theo: Batch 2 (Layout primitives).**
+
+> ⚠️ **Lưu ý môi trường:** registry npm bị chặn bởi network policy của environment này
+> (403 khi `npm install` / `yarn install`), nên KHÔNG cài được `node_modules` và KHÔNG
+> chạy được verify loop (`ng build` / `npm test`) trong session vừa rồi. Code Batch 1 viết
+> bám sát convention nhưng **chưa được build/test xác nhận** — cần chạy lại verify loop khi
+> môi trường có mạng (hoặc registry được allowlist).
+
+**Batch 1 — Typography (13 components/directives) đã thêm:**
+Text, Heading, Link (`bpLink`), Link Overlay (`bpLinkOverlay`), Code, Kbd, Em, Mark,
+Highlight, Blockquote, List/ListItem, Prose. Source gộp trong
+`projects/blueprint-ui/core/src/lib/components/typography/typography.ts`; styles global ở
+`projects/blueprint-ui/core/styles/_typography.scss` (import trong `blueprint.scss`).
+Docs: 1 page gộp `/docs/components/typography` + nav group "Typography" + search entry +
+test `src/tests/typography.spec.ts`.
+
+---
+
+**Trạng thái trước đó: cuối Phase 7.**
 
 - **27 components đã ship** (xác nhận trong `projects/blueprint-ui/core/src/public-api.ts`):
   Box/Flex/Stack/Grid/Container · Button, Input, Select (native), Checkbox, Switch,

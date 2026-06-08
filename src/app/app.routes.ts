@@ -37,6 +37,9 @@ export const routes: Routes = [
       docPage('guides/migration', () => import('./docs/pages/migration-page'), 'MigrationPage', 'Migration'),
 
       docPage('components/layout', () => import('./docs/pages/layout-page'), 'LayoutPage', 'Layout'),
+
+      docPage('components/typography', () => import('./docs/pages/typography-components-page'), 'TypographyComponentsPage', 'Typography'),
+
       docPage('components/button', () => import('./docs/pages/button-page'), 'ButtonPage', 'Button'),
       docPage('components/input', () => import('./docs/pages/input-page'), 'InputPage', 'Input'),
       docPage('components/select', () => import('./docs/pages/select-page'), 'SelectPage', 'Select'),
